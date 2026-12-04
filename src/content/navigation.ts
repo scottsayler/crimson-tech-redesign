@@ -1,16 +1,14 @@
 export type NavItem = {
   label: string;
   href: string;
-  children?: "solutions" | "industries" | "research";
+  children?: "advisory" | "research";
 };
 
 export const primaryNav: NavItem[] = [
-  { label: "Services", href: "/solutions", children: "solutions" },
-  { label: "Industries", href: "/industries", children: "industries" },
-  { label: "Crimson CX", href: "/crimson-cx" },
-  { label: "Projects", href: "/projects" },
+  { label: "Technology Advisory", href: "/solutions", children: "advisory" },
+  { label: "Enterprise Consulting", href: "/enterprise-consulting" },
+  { label: "Projects & Portfolio", href: "/projects" },
   { label: "Research", href: "/research", children: "research" },
-  { label: "Decision Center", href: "/decision-center" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

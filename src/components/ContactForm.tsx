@@ -1,20 +1,14 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { contactInterests, isContactInterest } from "@/content/contact";
 import { trackEvent } from "@/lib/analytics/track";
 
-const interests = [
-  "Technology Advisory",
-  "Crimson CX",
-  "AI & Workflow Automation",
-  "Communications & Collaboration",
-  "Digital Products",
-  "Other",
-];
+const interests = contactInterests;
 
 type FormState = "idle" | "submitting" | "success" | "error";
 
-export function ContactForm() {
+export function ContactForm({ defaultInterest }: { defaultInterest?: string }) {
   const [formState, setFormState] = useState<FormState>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const validationTrackedRef = useRef(false);
@@ -71,6 +65,9 @@ export function ContactForm() {
     validationTrackedRef.current = true;
     trackEvent("contact_form_error", { error_type: "validation" });
   }
+
+  const selected =
+    defaultInterest && isContactInterest(defaultInterest) ? defaultInterest : interests[0];
 
   if (formState === "success") {
     return (
@@ -160,6 +157,8 @@ export function ContactForm() {
         <select
           id="interest"
           name="interest"
+          key={selected}
+          defaultValue={selected}
           disabled={formState === "submitting"}
           className="mt-1 block w-full rounded-md border border-stone-300 px-4 py-3 text-ink shadow-sm focus:border-crimson focus:outline-none focus:ring-1 focus:ring-crimson disabled:bg-stone-50"
         >
@@ -181,7 +180,7 @@ export function ContactForm() {
           rows={5}
           required
           disabled={formState === "submitting"}
-          placeholder="What are you evaluating or trying to build?"
+          placeholder="What decision, project, or partnership should we discuss?"
           className="mt-1 block w-full rounded-md border border-stone-300 px-4 py-3 text-ink shadow-sm focus:border-crimson focus:outline-none focus:ring-1 focus:ring-crimson disabled:bg-stone-50"
         />
       </div>

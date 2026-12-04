@@ -1,10 +1,10 @@
 export const site = {
   name: "Crimson Technology",
-  tagline: "Independent Technology Advisory",
+  tagline: "Technology strategy. Architecture. Execution.",
   description:
-    "Independent technology advisory for multi-location organizations and financial institutions making high-cost connectivity, UCaaS, CCaaS, and contact center decisions.",
+    "Independent technology consulting and advisory helping organizations evaluate, design, implement, and optimize enterprise technology.",
   socialDescription:
-    "Vendor evaluations, platform renewals, and technology buying decisions grounded in documented requirements.",
+    "Independent technology advisory and fee-based enterprise consulting for contact center, communications, AI, and business systems work.",
   url: "https://crimsontech.co",
   email: "info@crimsontech.co",
   location: "Downers Grove, IL",

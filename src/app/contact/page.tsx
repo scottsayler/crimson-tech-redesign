@@ -5,6 +5,7 @@ import { PrincipalAdvisor } from "@/components/sections/PrincipalAdvisor";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { isContactInterest } from "@/content/contact";
 import { site } from "@/content/site";
 import { getFeaturedResearch } from "@/lib/relationships";
 import {
@@ -17,11 +18,19 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Contact",
   description:
-    "Start a conversation with Crimson Technology about technology advisory, Crimson CX, AI, communications, or digital products.",
+    "Contact Crimson Technology about technology advisory, enterprise consulting, subcontracting, or a consulting partnership.",
   path: "/contact",
 });
 
-export default function ContactPage() {
+type ContactPageProps = {
+  searchParams: Promise<{ interest?: string | string[] }>;
+};
+
+export default async function ContactPage({ searchParams }: ContactPageProps) {
+  const params = await searchParams;
+  const requested = Array.isArray(params.interest) ? params.interest[0] : params.interest;
+  const defaultInterest =
+    requested && isContactInterest(requested) ? requested : undefined;
   const featuredResearch = getFeaturedResearch(3);
 
   return (
@@ -32,7 +41,7 @@ export default function ContactPage() {
           buildContactPage({
             name: "Contact Crimson Technology",
             description:
-              "Start a conversation with Crimson Technology about technology advisory, Crimson CX, AI, communications, or digital products.",
+              "Contact Crimson Technology about technology advisory, enterprise consulting, subcontracting, or a consulting partnership.",
             path: "/contact",
           }),
           buildBreadcrumbList([
@@ -45,8 +54,8 @@ export default function ContactPage() {
         <SectionHeader
           as="h1"
           eyebrow="Contact"
-          title="What's on your desk?"
-          description="Share your timeline, vendors, and constraints. Scott responds personally."
+          title="Discuss a decision or a project"
+          description="Technology advisory, enterprise consulting, subcontracting, or a general question. We respond within one business day."
         />
       </Section>
 
@@ -57,15 +66,15 @@ export default function ContactPage() {
             <ul className="mt-4 space-y-4 text-sm text-ink-muted">
               <li className="flex gap-3">
                 <span className="font-semibold text-crimson">1.</span>
-                Scott responds within one business day
+                A response within one business day
               </li>
               <li className="flex gap-3">
                 <span className="font-semibold text-crimson">2.</span>
-                A direct conversation about your evaluation: timeline, vendors, what&apos;s already been tried
+                A working session on the decision, project, or partnership
               </li>
               <li className="flex gap-3">
                 <span className="font-semibold text-crimson">3.</span>
-                Honest assessment of whether we can help and what it would look like
+                An assessment of fit and the appropriate engagement model
               </li>
               <li className="flex gap-3">
                 <span className="font-semibold text-crimson">4.</span>
@@ -86,7 +95,7 @@ export default function ContactPage() {
 
           <div className="lg:col-span-3">
             <div className="rounded-lg border border-stone-200 bg-white p-6 md:p-8">
-              <ContactForm />
+              <ContactForm defaultInterest={defaultInterest} />
             </div>
           </div>
         </div>

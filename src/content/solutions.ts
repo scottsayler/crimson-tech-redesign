@@ -170,7 +170,7 @@ export const solutions: Solution[] = [
     slug: "digital-products",
     title: "Digital Products",
     shortDescription:
-      "Websites and applications designed, built, and operated by the same team that leads your evaluations.",
+      "Websites and applications designed and built with the same architecture discipline used in advisory work.",
     prose: {
       observation:
         "Organizations frequently receive strong advisory recommendations but still need a partner who can deliver and operate the product after launch.",

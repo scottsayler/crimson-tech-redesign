@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/Container";
 
 export function CTABand({
   title = "What's on your evaluation list?",
-  description = "Renewal, migration, vendor selection—tell us what's actually happening. Scott responds personally.",
+  description = "Renewal, migration, or vendor selection. Describe the situation. We respond within one business day.",
   primaryLabel = "Schedule a Conversation",
   primaryHref = "/contact",
   secondaryLabel,

@@ -1,19 +1,20 @@
 import Link from "next/link";
 import { CTABand } from "@/components/sections/CTABand";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { EngagementModels } from "@/components/sections/EngagementModels";
+import { ProfessionalExperience } from "@/components/sections/ProfessionalExperience";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { engagementFunding, independenceProof } from "@/content/credibility";
 import {
-  homepageBuyerContext,
+  advisoryCompensation,
+  consultingCompensation,
+} from "@/content/credibility";
+import {
+  homepageExperience,
   homepageFinalCta,
   homepageHero,
-  homepageIndependence,
-  homepagePracticePaths,
-  homepageProcess,
-  homepageProof,
+  homepagePractices,
 } from "@/content/home";
 
 export default function HomePage() {
@@ -33,119 +34,99 @@ export default function HomePage() {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Button
-              href={homepageHero.primaryCta.href}
-              analyticsEvent="contact_cta_click"
-              analyticsCtaLocation="homepage_hero"
-            >
-              {homepageHero.primaryCta.label}
+          <div className="mt-8 grid max-w-2xl gap-4 sm:grid-cols-2">
+            <Button href="/solutions" className="w-full">
+              Explore Advisory Services
             </Button>
-            <Button href={homepageHero.secondaryCta.href} variant="outline">
-              {homepageHero.secondaryCta.label}
+            <Button href="/enterprise-consulting" className="w-full">
+              Explore Enterprise Consulting
             </Button>
           </div>
         </Container>
       </section>
 
-      <Section variant="muted">
+      <Section>
         <SectionHeader
-          title={homepageBuyerContext.title}
-          description={homepageBuyerContext.paragraphs[0]}
+          title="Two practices"
+          description="Advisory and consulting are separate practices with equal weight."
         />
-        <p className="max-w-3xl text-base leading-relaxed text-ink-muted md:text-lg">
-          {homepageBuyerContext.paragraphs[1]}
-        </p>
-      </Section>
-
-      <Section id="decision-process">
-        <SectionHeader
-          title={homepageProcess.title}
-          description={homepageProcess.description}
-          align="center"
-        />
-        <ProcessSteps />
-      </Section>
-
-      <Section variant="muted">
-        <SectionHeader
-          title={homepageProof.title}
-          description={homepageProof.description}
-        />
-        <div className="grid gap-8 sm:grid-cols-3">
-          {homepageProof.points.map((point) => (
-            <div key={point.label}>
-              <p className="text-2xl font-semibold tracking-tight text-crimson md:text-3xl">
-                {point.value}
+        <div className="grid gap-6 md:grid-cols-2">
+          {homepagePractices.map((practice) => (
+            <article
+              key={practice.href}
+              className="flex h-full flex-col rounded-lg border border-stone-200 bg-white p-6"
+            >
+              <h2 className="text-2xl font-semibold text-ink">{practice.title}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                {practice.description}
               </p>
-              <p className="mt-1 text-sm font-semibold text-ink">{point.label}</p>
-              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                {point.detail}
-              </p>
-            </div>
+              <ul className="mt-5 flex-1 space-y-2">
+                {practice.capabilities.map((capability) => (
+                  <li
+                    key={capability}
+                    className="flex gap-3 text-sm leading-relaxed text-ink-muted"
+                  >
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" />
+                    {capability}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={practice.href}
+                className="mt-6 text-sm font-medium text-crimson hover:text-crimson-dark"
+              >
+                {practice.linkLabel} →
+              </Link>
+            </article>
           ))}
         </div>
-        <ul className="mt-10 grid gap-3 sm:grid-cols-2">
-          {homepageProof.outcomes.map((outcome) => (
-            <li key={outcome} className="flex gap-3 text-sm text-ink-muted">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" />
-              {outcome}
-            </li>
-          ))}
-        </ul>
-        <div className="mt-8">
-          <Link
-            href="/about"
-            className="text-sm font-medium text-crimson hover:text-crimson-dark"
-          >
-            About Scott Sayler and Crimson Technology →
-          </Link>
-        </div>
+      </Section>
+
+      <Section variant="muted">
+        <SectionHeader
+          title={homepageExperience.title}
+          description={homepageExperience.description}
+        />
+        <ProfessionalExperience />
       </Section>
 
       <Section>
         <SectionHeader
-          title="Where to start"
-          description="Three paths into the work, depending on the decision in front of you."
+          title="How organizations engage Crimson Technology"
+          description="Embedded consulting, project-based consulting, and subcontracting are fee-based models inside Enterprise Consulting."
         />
-        <div className="grid gap-6 md:grid-cols-3">
-          {homepagePracticePaths.map((path) => (
-            <Link
-              key={path.href}
-              href={path.href}
-              className="group flex flex-col rounded-lg border border-stone-200 bg-white p-6 transition-all hover:border-crimson/30 hover:shadow-md"
-            >
-              <h3 className="text-lg font-semibold text-ink group-hover:text-crimson">
-                {path.title}
-              </h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">
-                {path.description}
-              </p>
-              <span className="mt-4 text-sm font-medium text-crimson">
-                {path.linkLabel} →
-              </span>
-            </Link>
-          ))}
+        <div className="mb-8 grid gap-4 md:grid-cols-2">
+          <p className="text-sm leading-relaxed text-ink-muted">{advisoryCompensation}</p>
+          <p className="text-sm leading-relaxed text-ink-muted">{consultingCompensation}</p>
         </div>
+        <EngagementModels />
       </Section>
 
       <Section variant="muted">
         <SectionHeader
-          title={homepageIndependence.title}
-          description={homepageIndependence.lead}
-          align="center"
+          title="Research, assessments, and Crimson CX"
+          description="Decision guides, assessment tools, and the financial services practice stay available alongside both practices."
         />
-        <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-ink-muted">
-          {engagementFunding}
-        </p>
-        <ul className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-2">
-          {independenceProof.map((item) => (
-            <li key={item} className="flex gap-3 text-sm text-ink-muted">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-crimson" />
-              {item}
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-6 md:grid-cols-3">
+          <Link
+            href="/research"
+            className="rounded-lg border border-stone-200 bg-white p-6 text-sm font-medium text-ink hover:border-crimson/30 hover:text-crimson"
+          >
+            Research →
+          </Link>
+          <Link
+            href="/decision-center"
+            className="rounded-lg border border-stone-200 bg-white p-6 text-sm font-medium text-ink hover:border-crimson/30 hover:text-crimson"
+          >
+            Decision Center →
+          </Link>
+          <Link
+            href="/crimson-cx"
+            className="rounded-lg border border-stone-200 bg-white p-6 text-sm font-medium text-ink hover:border-crimson/30 hover:text-crimson"
+          >
+            Crimson CX →
+          </Link>
+        </div>
       </Section>
 
       <CTABand

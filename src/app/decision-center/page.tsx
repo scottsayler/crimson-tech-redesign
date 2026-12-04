@@ -176,7 +176,7 @@ export default function DecisionCenterPage() {
 
       <CTABand
         title="Need help interpreting results"
-        description="Share your assessment scores or calculator outputs. Scott can help validate assumptions and turn them into decision criteria."
+        description="Share assessment scores or calculator outputs. We will help validate assumptions and turn them into decision criteria."
         primaryLabel="Schedule a Conversation"
         primaryHref="/contact"
         secondaryLabel="Browse Research"

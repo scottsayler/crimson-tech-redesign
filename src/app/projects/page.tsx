@@ -4,7 +4,7 @@ import { ProjectCard } from "@/components/sections/ProjectCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { projects } from "@/content/projects";
+import { getPublishedProjects } from "@/content/projects";
 import { getFeaturedResearch } from "@/lib/relationships";
 import {
   buildBreadcrumbList,
@@ -14,31 +14,24 @@ import {
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Projects",
+  title: "Projects & Portfolio",
   description:
-    "UCaaS evaluations, contact center migrations, AI deployments, and CFBVerdict, a product we built ourselves.",
+    "Published project profiles and CFBVerdict, an independent analytics product.",
   path: "/projects",
 });
 
-const categories = [
-  "Advisory Engagements",
-  "CX Transformation",
-  "Financial Services",
-  "AI & Workflow",
-  "Digital Experiences",
-];
-
 export default function ProjectsPage() {
   const featuredResearch = getFeaturedResearch(3);
+  const publishedProjects = getPublishedProjects();
 
   return (
     <>
       <JsonLd
         data={buildSchemaGraph([
           buildCollectionPage({
-            name: "Projects",
+            name: "Projects & Portfolio",
             description:
-              "UCaaS evaluations, contact center migrations, AI deployments, and CFBVerdict, a product we built ourselves.",
+              "Published project profiles and CFBVerdict, an independent analytics product.",
             path: "/projects",
           }),
           buildBreadcrumbList([
@@ -50,28 +43,15 @@ export default function ProjectsPage() {
       <Section className="!pb-12">
         <SectionHeader
           as="h1"
-          eyebrow="Projects"
-          title="Work we've done"
-          description="Vendor evaluations, contact center migrations, AI deployments, and a product we built ourselves."
+          eyebrow="Projects & Portfolio"
+          title="Published work"
+          description="Published project profiles, including CFBVerdict, an independent product."
         />
       </Section>
 
-      <Section variant="muted" className="!py-8">
-        <div className="flex flex-wrap gap-3">
-          {categories.map((cat) => (
-            <span
-              key={cat}
-              className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm text-ink-muted"
-            >
-              {cat}
-            </span>
-          ))}
-        </div>
-      </Section>
-
-      <Section className="!pt-8">
+      <Section className="!pt-0">
         <div className="grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
+          {publishedProjects.map((project) => (
             <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
