@@ -81,7 +81,7 @@ export function ToolFollowUp({ tool, assessmentPriorities = [] }: ToolFollowUpPr
       ) : null}
 
       <CTABand
-        title="Talk with Scott"
+        title="Discuss the results"
         description="Share what you learned from this tool. We will help you validate assumptions, prioritize next steps, and decide whether independent advisory makes sense for your situation."
         primaryLabel="Schedule a Conversation"
         primaryHref="/contact"

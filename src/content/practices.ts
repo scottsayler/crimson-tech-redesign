@@ -10,22 +10,22 @@ export const practices: Practice[] = [
     slug: "technology-advisory",
     title: "Technology Advisory",
     shortDescription:
-      "Vendor evaluations, renewals, and platform decisions—before the contract is signed.",
-    href: "/solutions/technology-advisory",
+      "Independent recommendations for technology strategy, vendor evaluation, and selection.",
+    href: "/solutions",
+  },
+  {
+    slug: "enterprise-consulting",
+    title: "Enterprise Consulting",
+    shortDescription:
+      "Fee-based consulting for architecture, implementation, and delivery.",
+    href: "/enterprise-consulting",
   },
   {
     slug: "crimson-cx",
     title: "Crimson CX",
     shortDescription:
-      "CCaaS, contact center operations, and CX technology for banks and credit unions.",
+      "A specialized financial services practice for banks, credit unions, contact centers, and AI.",
     href: "/crimson-cx",
-  },
-  {
-    slug: "digital-products",
-    title: "Digital Products",
-    shortDescription:
-      "Built in-house—CFBVerdict demonstrates end-to-end product delivery.",
-    href: "/solutions/digital-products",
   },
 ];
 

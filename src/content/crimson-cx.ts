@@ -20,7 +20,7 @@ export const crimsonCxContext: AdvisorProse = {
 
 export const crimsonCxPracticeNote: AdvisorProse = {
   observation:
-    "Crimson CX is a practice within Crimson Technology, not a separate firm.",
+    "Crimson CX is a specialized financial services practice of Crimson Technology, focused on banks, credit unions, contact centers, and AI.",
   whyItMatters:
     "Contact center decisions often intersect with connectivity, UCaaS, and infrastructure work.",
   recommendation:

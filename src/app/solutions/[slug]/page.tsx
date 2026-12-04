@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContextualLinks } from "@/components/sections/ContextualLinks";
 import { CTABand } from "@/components/sections/CTABand";
@@ -151,14 +152,21 @@ export default async function SolutionDetailPage({ params }: Props) {
             <h2 className="text-xl font-semibold text-ink">
               Technology decisions you can defend
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-ink-muted">
-              Recommendations based on documented business and technical criteria,
-              evaluated through a transparent methodology. Most engagements are funded
-              by participating technology providers after a client selects a solution;
-              fee-based advisory is also available.
+            <p className="mt-2 max-w-xl text-sm leading-relaxed text-ink-muted">
+              Recommendations are based on documented business and technical criteria.
+              Technology Advisory may be provider-funded after a client selects a
+              solution, or paid by a direct client fee. Provider compensation does not
+              influence vendor recommendations. Fee-based delivery work is{" "}
+              <Link
+                href="/enterprise-consulting"
+                className="font-medium text-crimson hover:text-crimson-dark"
+              >
+                Enterprise Consulting
+              </Link>
+              , not this advisory engagement.
             </p>
           </div>
-          <Button href="/contact">Talk about this</Button>
+          <Button href="/contact?interest=Technology%20Advisory">Talk about this</Button>
         </div>
       </Section>
 

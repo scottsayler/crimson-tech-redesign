@@ -8,7 +8,7 @@ export function PrincipalAdvisor({ compact = false }: { compact?: boolean }) {
     return (
       <div className="rounded-lg border border-stone-200 bg-white p-6">
         <p className="text-sm font-semibold uppercase tracking-wider text-crimson">
-          Principal Advisor
+          {founderProfile.title}
         </p>
         <h3 className="mt-2 text-xl font-semibold text-ink">
           {founderProfile.name}
@@ -18,7 +18,7 @@ export function PrincipalAdvisor({ compact = false }: { compact?: boolean }) {
           href={founderProfile.href}
           className="mt-4 inline-block text-sm font-medium text-crimson hover:text-crimson-dark"
         >
-          About Scott Sayler →
+          About the firm →
         </Link>
       </div>
     );
@@ -28,7 +28,7 @@ export function PrincipalAdvisor({ compact = false }: { compact?: boolean }) {
     <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
       <div>
         <p className="text-sm font-semibold uppercase tracking-wider text-crimson">
-          Principal Advisor
+          Leadership
         </p>
         <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
           {founderProfile.name}
@@ -36,7 +36,7 @@ export function PrincipalAdvisor({ compact = false }: { compact?: boolean }) {
         <p className="mt-1 text-lg text-ink-muted">{founderProfile.title}</p>
         <AdvisorProse prose={founderProfile.prose} className="mt-6" />
         <Button href={founderProfile.href} variant="outline" className="mt-6">
-          About Scott Sayler
+          About the firm
         </Button>
       </div>
       <ul className="space-y-4">

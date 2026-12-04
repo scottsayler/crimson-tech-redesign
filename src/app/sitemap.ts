@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { industries } from "@/content/industries";
-import { projects } from "@/content/projects";
+import { getPublishedProjects } from "@/content/projects";
 import { RESEARCH_HUB_PATHS, research } from "@/content/research";
 import { topicClusters } from "@/content/topic-clusters";
 import { solutions } from "@/content/solutions";
@@ -19,12 +19,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/industries",
     "/crimson-cx",
     "/projects",
+    "/enterprise-consulting",
     "/contact",
     "/privacy",
   ].map((path) => ({
     url: path === "" ? `${site.url}/` : `${site.url}${path}`,
     changeFrequency: "monthly" as const,
-    priority: path === "" ? 1 : path === "/research" || path === "/decision-center" ? 0.9 : 0.8,
+    priority:
+      path === ""
+        ? 1
+        : path === "/research" ||
+            path === "/decision-center" ||
+            path === "/enterprise-consulting" ||
+            path === "/solutions"
+          ? 0.9
+          : 0.8,
   }));
 
   const solutionPages = solutions.map((s) => ({
@@ -39,7 +48,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const projectPages = projects.map((p) => ({
+  const projectPages = getPublishedProjects().map((p) => ({
     url: `${site.url}/projects/${p.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.6,

@@ -149,6 +149,7 @@ export function getProjectsForResearch(item: Research): Project[] {
   }
 
   const matched = projects.filter((project) => {
+    if (project.status === "draft") return false;
     const solutionSlugs = PROJECT_SOLUTION_LINKS[project.slug] ?? [];
     return solutionSlugs.some((slug) => item.relatedSolutions?.includes(slug));
   });

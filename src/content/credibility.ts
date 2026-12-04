@@ -17,27 +17,34 @@ export type MethodologyStep = {
 
 export const credentialStats: CredentialStat[] = [
   {
+    value: "20+",
+    label: "Years in enterprise technology",
+    detail: "Enterprise technology, including contact center and cloud communications",
+  },
+  {
     value: "100+",
-    label: "Cloud migrations guided",
-    detail: "UCaaS cutovers, CCaaS replacements, and carrier consolidations",
+    label: "Cloud migrations supported",
+    detail:
+      "UCaaS, CCaaS, and carrier migrations",
+  },
+  {
+    value: "Contact center",
+    label: "Communications and CX",
+    detail:
+      "Enterprise contact center, cloud communications, customer experience, and technology transformation",
   },
   {
     value: "Independent",
-    label: "Criteria-based",
-    detail:
-      "Transparent evaluation. Flexible funding—participating technology providers after selection, or fee-based",
-  },
-  {
-    value: "Operator-led",
-    label: "Production experience",
-    detail: "Planning informed by go-live, adoption, and post-launch support realities",
-  },
-  {
-    value: "Advisory → Execute",
-    label: "Through go-live",
-    detail: "Support continues from selection into implementation and early production",
+    label: "Vendor-neutral recommendations",
+    detail: "Provider compensation does not influence vendor recommendations",
   },
 ];
+
+export const professionalExperience = [
+  "20+ years in enterprise technology.",
+  "100+ cloud migrations across UCaaS, CCaaS, and carrier environments.",
+  "Enterprise contact center, cloud communications, customer experience, and technology transformation.",
+] as const;
 
 export const methodologySteps: MethodologyStep[] = [
   {
@@ -112,21 +119,16 @@ export const methodologySteps: MethodologyStep[] = [
 
 export const founderProfile = {
   name: "Scott Sayler",
-  title: "Founder & Principal Advisor",
+  title: "Managing Partner",
   prose: {
     observation:
-      "Scott has led evaluations and migrations across UCaaS, CCaaS, contact center operations, and digital product delivery.",
+      "20+ years in enterprise technology, spanning contact center operations, cloud communications, and technology transformation.",
     whyItMatters:
-      "Platform decisions affect daily operations for years, so the advisor needs production experience—not only presentation experience.",
+      "Platform decisions affect daily operations for years, so the work requires production experience as well as evaluation experience.",
     recommendation:
-      "Engage Scott directly when you need a principal advisor through selection, contract decisions, and go-live planning.",
+      "Advisory recommendations and consulting engagements are led from requirements through delivery planning.",
   },
-  credentials: [
-    "100+ UCaaS, CCaaS, and cloud communications migrations",
-    "Contact center operations: ACD, WFM, and workforce scheduling",
-    "Experience on both client and vendor sides of platform decisions",
-    "Built and operates CFBVerdict as a live digital product",
-  ],
+  credentials: professionalExperience,
   href: "/about",
 } as const;
 
@@ -139,7 +141,7 @@ export const engagementStandards = [
       whyItMatters:
         "Continuity reduces rework and keeps decision context intact across stakeholders.",
       recommendation:
-        "Work directly with Scott on evaluation design, finalist scoring, and transition planning.",
+        "The same lead stays with the engagement from evaluation design through finalist scoring and transition planning.",
     },
   },
   {
@@ -179,81 +181,80 @@ export const engagementStandards = [
 
 export const aboutWhatWeAre = {
   observation:
-    "Crimson Technology is an independent technology advisory firm. Every engagement begins with documented business and technical requirements.",
+    "Crimson Technology is an independent consulting and advisory firm with two practices: Technology Advisory and Enterprise Consulting.",
   whyItMatters:
-    "Vendors are evaluated against those criteria using a transparent methodology, and recommendations are based on the results of that evaluation—not vendor preferences.",
+    "Advisory recommendations and fee-based delivery work answer different questions, and they are compensated differently.",
   recommendation:
-    "Most engagements are funded by participating technology providers after a client selects a solution, allowing many organizations to receive advisory services without consulting fees. Fee-based advisory engagements are also available when preferred or appropriate.",
+    "Choose advisory when you need an independent recommendation. Choose enterprise consulting when you need architecture, analysis, or delivery support.",
 } as const;
 
-/** Short funding disclosure for homepage, solutions, and other surfaces. */
-export const engagementFunding =
-  "Most engagements are funded by participating technology providers after a client selects a solution, allowing many organizations to receive advisory services without consulting fees. Fee-based advisory engagements are also available when preferred or appropriate.";
+export const advisoryCompensation =
+  "Technology Advisory provides independent recommendations. Compensation may come from a provider-funded arrangement after a client selects a solution, or from a direct client fee. Provider compensation does not influence vendor recommendations.";
+
+export const consultingCompensation =
+  "Enterprise Consulting is fee-based professional services. Work is delivered through hourly consulting, project-based engagements, or subcontracting agreements.";
+
+/** Advisory-only compensation statement. Enterprise consulting is not provider-funded. */
+export const engagementFunding = advisoryCompensation;
 
 export const engagementFundingFaq = [
   {
-    question: "How are you paid?",
-    answer:
-      "Most engagements are funded by participating technology providers after a client selects a solution. This allows many organizations to receive advisory services without consulting fees. Fee-based engagements are also available.",
+    question: "How is Technology Advisory compensated?",
+    answer: advisoryCompensation,
   },
   {
-    question: "Does that affect your recommendations?",
+    question: "How is Enterprise Consulting compensated?",
+    answer: consultingCompensation,
+  },
+  {
+    question: "Does provider compensation affect vendor recommendations?",
     answer:
-      "No. Recommendations are based on documented business and technical requirements established before vendors are evaluated. The engagement model does not change the evaluation methodology or the criteria used to assess solutions.",
+      "No. Advisory recommendations are based on documented business and technical requirements established before vendors are evaluated. Provider compensation does not influence which vendor is recommended.",
   },
 ] as const;
 
 export const independencePrimaryStatement =
-  "Independent in how recommendations are made. Flexible in how engagements are funded.";
+  "Independent recommendations in advisory. Fee-based delivery in enterprise consulting.";
 
 export const originStory = {
   observation:
-    "Scott founded Crimson Technology after repeatedly seeing platform decisions made on demos, signed without contract review, and corrected only after go-live.",
+    "Crimson Technology was founded after repeated platform decisions made on demos, signed without contract review, and corrected only after go-live.",
   whyItMatters:
     "Late discovery of integration and contract issues creates avoidable cost and operational disruption.",
   recommendation:
     "Run evaluations with requirements, scenario testing, and contract review completed before signature.",
 } as const;
 
-export const engagementTypes = [
+export const engagementModels = [
   {
-    title: "Advisory",
-    prose: {
-      observation:
-        "Teams often need a defensible recommendation before internal approval or board review.",
-      whyItMatters:
-        "Without documented scoring and rationale, platform decisions stall in governance.",
-      recommendation:
-        "Use a scoped advisory engagement for evaluation design, shortlist, and contract review.",
-    },
+    practice: "Technology Advisory",
+    title: "Independent Advisory",
+    description:
+      "Technology strategy, assessments, vendor evaluation, and commercial guidance. Compensation is a provider-funded arrangement after selection, or a direct client fee.",
   },
   {
-    title: "Project-based",
-    prose: {
-      observation:
-        "Many organizations face one urgent decision—CCaaS selection, UCaaS migration, or AI readiness—rather than a broad transformation program.",
-      whyItMatters:
-        "Focused scope keeps timelines realistic and deliverables tied to the decision at hand.",
-      recommendation:
-        "Define fixed scope around one decision with clear outputs and timeline.",
-    },
+    practice: "Enterprise Consulting",
+    title: "Embedded Consulting",
+    description:
+      "Fee-based expertise integrated into an existing enterprise team or technology initiative.",
   },
   {
-    title: "Execution",
-    prose: {
-      observation:
-        "Platform selection quality only matters if cutover, training, and early production support are planned.",
-      whyItMatters:
-        "Most adoption issues appear in the first 90 days after launch.",
-      recommendation:
-        "Extend support through demo facilitation, contract negotiation, and go-live planning.",
-    },
+    practice: "Enterprise Consulting",
+    title: "Project-Based Consulting",
+    description:
+      "Fee-based work on a defined initiative, with agreed deliverables, scope, and timeline.",
+  },
+  {
+    practice: "Enterprise Consulting",
+    title: "Consulting Partnerships",
+    description:
+      "Fee-based subcontracting and delivery partnerships with consulting firms, systems integrators, and professional services organizations.",
   },
 ] as const;
 
 export const independenceProof = [
   "Requirements documented before vendors are evaluated",
   "Recommendations based on documented business and technical criteria",
-  "Transparent evaluation methodology",
-  "Flexible engagement model, technology-provider funded or fee-based",
+  "Provider compensation does not influence vendor recommendations",
+  "Enterprise consulting is fee-based and separate from advisory compensation",
 ];

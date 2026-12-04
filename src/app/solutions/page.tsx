@@ -8,6 +8,7 @@ import { AdvisorProse } from "@/components/sections/AdvisorProse";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { advisoryCompensation } from "@/content/credibility";
 import { practices } from "@/content/practices";
 import { solutions } from "@/content/solutions";
 import { getFeaturedResearch } from "@/lib/relationships";
@@ -20,11 +21,11 @@ import { createMetadata } from "@/lib/seo";
 
 const servicesIntro = {
   observation:
-    "Most engagements begin with a specific decision—a CCaaS renewal, UCaaS migration, AI pilot, or connectivity audit—not a service category.",
+    "Technology Advisory is the independent recommendation practice. Engagements start from a decision such as a CCaaS renewal, a UCaaS migration, an AI pilot, or a connectivity review.",
   whyItMatters:
-    "Starting from the actual decision keeps scope focused and timelines realistic.",
+    "A recommendation is only useful when requirements and scoring criteria exist before vendors shape the conversation.",
   recommendation:
-    "Tell us what is on your desk and we will map it to the right evaluation approach.",
+    "Fee-based architecture and delivery work is a separate practice. Use Enterprise Consulting when the need is implementation, not an independent recommendation.",
 };
 
 const notSureProse = {
@@ -37,9 +38,9 @@ const notSureProse = {
 };
 
 export const metadata = createMetadata({
-  title: "Services",
+  title: "Technology Advisory",
   description:
-    "UCaaS, CCaaS, connectivity, AI, and contact center evaluations—before you sign.",
+    "Independent technology advisory for strategy, vendor evaluation, contact center modernization, cloud communications, and commercial guidance.",
   path: "/solutions",
 });
 
@@ -51,23 +52,23 @@ export default function SolutionsPage() {
       <JsonLd
         data={buildSchemaGraph([
           buildCollectionPage({
-            name: "Services",
+            name: "Technology Advisory",
             description:
-              "UCaaS, CCaaS, connectivity, AI, and contact center evaluations before you sign.",
+              "Independent technology advisory for strategy, vendor evaluation, contact center modernization, cloud communications, and commercial guidance.",
             path: "/solutions",
           }),
           buildBreadcrumbList([
             { name: "Home", path: "/" },
-            { name: "Services", path: "/solutions" },
+            { name: "Technology Advisory", path: "/solutions" },
           ]),
         ])}
       />
       <Section className="!pb-12">
         <SectionHeader
           as="h1"
-          eyebrow="Services"
-          title="What are you evaluating?"
-          description="Platform renewals, vendor selections, migrations, and AI programs."
+          eyebrow="Technology Advisory"
+          title="Independent recommendations for technology decisions."
+          description="Strategy, vendor evaluation, selection, and commercial guidance before a contract is signed."
         />
         <AdvisorProse prose={servicesIntro} className="mt-6 max-w-3xl" />
       </Section>
@@ -84,12 +85,14 @@ export default function SolutionsPage() {
 
       <Section>
         <SectionHeader
-          eyebrow="Practice Areas"
-          title="Three ways we work"
-          description="Same principal advisor across all of them."
+          eyebrow="Practices"
+          title="Related practices"
+          description="Enterprise Consulting is fee-based delivery. Crimson CX is the specialized financial services practice."
         />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {practices.map((practice) => (
+        <div className="grid gap-6 md:grid-cols-2">
+          {practices
+            .filter((practice) => practice.href !== "/solutions")
+            .map((practice) => (
             <Link
               key={practice.slug}
               href={practice.href}
@@ -112,7 +115,7 @@ export default function SolutionsPage() {
       <Section variant="muted">
         <SectionHeader
           title="What makes an evaluation work"
-          description="Practices we apply on every engagement."
+          description="Practices applied on advisory evaluations."
         />
         <EngagementStandards />
       </Section>
@@ -125,11 +128,14 @@ export default function SolutionsPage() {
             Not sure which category fits?
           </h2>
           <AdvisorProse prose={notSureProse} className="mt-4 max-w-2xl" />
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink-muted">
+            {advisoryCompensation}
+          </p>
           <Link
-            href="/contact"
+            href="/contact?interest=Technology%20Advisory"
             className="mt-6 inline-block text-sm font-medium text-crimson hover:text-crimson-dark"
           >
-            Start a conversation →
+            Discuss an advisory engagement →
           </Link>
         </div>
       </Section>

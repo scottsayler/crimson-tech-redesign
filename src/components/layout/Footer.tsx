@@ -13,9 +13,9 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <Logo imageClassName="h-7 w-auto" />
-            <p className="mt-4 text-sm text-ink-muted leading-relaxed">
-              Independent advisory for UCaaS, CCaaS, connectivity, and contact
-              center decisions.
+            <p className="mt-4 text-sm leading-relaxed text-ink-muted">
+              Independent technology consulting and advisory for enterprise
+              technology decisions and delivery.
             </p>
             <p className="mt-4 text-sm text-ink-muted">{site.location}</p>
           </div>
@@ -64,10 +64,10 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  href="/projects"
+                  href="/decision-center"
                   className="text-sm text-ink-muted hover:text-crimson"
                 >
-                  Projects
+                  Decision Center
                 </Link>
               </li>
             </ul>

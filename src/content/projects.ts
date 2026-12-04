@@ -1,6 +1,13 @@
 import type { AdvisorProse } from "./prose";
 import { proseToText } from "./prose";
 
+export type ProjectClassification =
+  | "crimson-engagement"
+  | "prior-experience"
+  | "independent-project";
+
+export type ProjectStatus = "published" | "draft";
+
 export type Project = {
   slug: string;
   title: string;
@@ -12,6 +19,22 @@ export type Project = {
   outcomes?: string[];
   externalUrl?: string;
   featured?: boolean;
+  /** Omitted on live pages until classification is confirmed. */
+  classification?: ProjectClassification;
+  /** Draft records are excluded from routes, listings, and the sitemap. */
+  status?: ProjectStatus;
+  /**
+   * Review flag for published case studies whose classification, attribution,
+   * and outcomes are not confirmed. Not rendered.
+   */
+  needsConfirmation?: boolean;
+  role?: string;
+  architecture?: string;
+  technologies?: string[];
+  deliverables?: string[];
+  capabilities?: string[];
+  /** Applied when a lab or prototype is published. */
+  label?: "Lab" | "Prototype";
 };
 
 function project(
@@ -39,7 +62,7 @@ export const projects: Project[] = [
       "Product strategy and positioning defined before build",
       "Data architecture built for production ingestion volumes",
       "Customer-facing application deployed and operating",
-      "Same leadership team across advisory and product delivery",
+      "Architecture and production operations owned in-house",
     ],
     outcomes: [
       "Live platform at cfbverdict.com with active users",
@@ -50,6 +73,7 @@ export const projects: Project[] = [
     featured: true,
   }),
   project({
+    needsConfirmation: true,
     slug: "vendor-evaluation-advisory",
     title: "Multi-Location Vendor Evaluation",
     category: "Advisory Engagement",
@@ -76,6 +100,7 @@ export const projects: Project[] = [
     ],
   }),
   project({
+    needsConfirmation: true,
     slug: "contact-center-transformation",
     title: "Contact Center Transformation",
     category: "CX Transformation",
@@ -102,6 +127,7 @@ export const projects: Project[] = [
     ],
   }),
   project({
+    needsConfirmation: true,
     slug: "ai-workflow-modernization",
     title: "Banking AI Advisory",
     category: "Financial Services",
@@ -127,8 +153,93 @@ export const projects: Project[] = [
       "After-call summarization deployed for contact center agents",
     ],
   }),
+  project({
+    status: "draft",
+    slug: "amazon-connect-architecture-lab",
+    title: "Amazon Connect contact center architecture lab",
+    category: "Lab",
+    label: "Lab",
+    classification: "independent-project",
+    shortDescription: "Unpublished placeholder. Verified lab detail has not been added.",
+    prose: {
+      observation: "Verified project detail has not been added.",
+      whyItMatters: "This entry stays unpublished until the lab description is confirmed.",
+      recommendation: "Replace this placeholder before publishing.",
+    },
+    highlights: [],
+  }),
+  project({
+    status: "draft",
+    slug: "enterprise-conversational-ai",
+    title: "Enterprise conversational AI implementation",
+    category: "Draft",
+    needsConfirmation: true,
+    shortDescription: "Unpublished placeholder. Classification and outcomes are not confirmed.",
+    prose: {
+      observation: "Verified project detail has not been added.",
+      whyItMatters:
+        "This entry stays unpublished until classification, attribution, and outcomes are confirmed.",
+      recommendation: "Replace this placeholder before publishing.",
+    },
+    highlights: [],
+  }),
+  project({
+    status: "draft",
+    slug: "internal-business-application",
+    title: "Internal business application development",
+    category: "Draft",
+    classification: "independent-project",
+    shortDescription: "Unpublished placeholder. Verified project detail has not been added.",
+    prose: {
+      observation: "Verified project detail has not been added.",
+      whyItMatters: "This entry stays unpublished until the description is confirmed.",
+      recommendation: "Replace this placeholder before publishing.",
+    },
+    highlights: [],
+  }),
+  project({
+    status: "draft",
+    slug: "enterprise-contact-center-migration",
+    title: "Enterprise contact center migration experience",
+    category: "Draft",
+    needsConfirmation: true,
+    shortDescription:
+      "Unpublished placeholder. Do not describe this as a Crimson Technology engagement until attribution is confirmed.",
+    prose: {
+      observation: "Verified project detail has not been added.",
+      whyItMatters:
+        "Prior professional work must not be published as a Crimson Technology engagement.",
+      recommendation: "Confirm classification and attribution before publishing.",
+    },
+    highlights: [],
+  }),
+  project({
+    status: "draft",
+    slug: "ai-workflow-automation-prototype",
+    title: "AI-powered workflow automation prototypes",
+    category: "Prototype",
+    label: "Prototype",
+    classification: "independent-project",
+    shortDescription: "Unpublished placeholder. Verified prototype detail has not been added.",
+    prose: {
+      observation: "Verified project detail has not been added.",
+      whyItMatters: "This entry stays unpublished until the prototype description is confirmed.",
+      recommendation: "Label it as a prototype when it is published. Do not present it as a production implementation.",
+    },
+    highlights: [],
+  }),
 ];
 
+function isPublished(project: Project): boolean {
+  return project.status !== "draft";
+}
+
+export function getPublishedProjects(): Project[] {
+  return projects.filter(isPublished);
+}
+
 export function getProject(slug: string): Project | undefined {
-  return projects.find((p) => p.slug === slug);
+  const project = projects.find((item) => item.slug === slug);
+  if (!project || !isPublished(project)) return undefined;
+  return project;
 }
